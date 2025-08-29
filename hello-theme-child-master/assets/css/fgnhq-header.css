@@ -1,0 +1,76 @@
+/* =========================================================
+   [FGNHQ_HEADER_CSS] Stili header FGNHQ
+   ========================================================= */
+
+.fgnhq-header{
+  position: sticky; top: 0; z-index: 1000;
+  background: #fff; border-bottom: 1px solid #eee;
+}
+.fgnhq-header__inner{
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 2fr 1fr;
+  align-items: center; gap: 12px; padding: 10px 16px;
+}
+
+/* Logo */
+.fgnhq-logo-link{ display: inline-block; line-height: 0; }
+.fgnhq-logo-canvas{ display: block; width: auto; height: 44px; }
+
+/* Search */
+.fgnhq-header__center{ display: grid; place-items: center; }
+.fgnhq-search{
+  display: grid; grid-template-columns: 1fr auto; gap: 8px;
+  width: min(100%, 560px);
+}
+.fgnhq-search__input{
+  width: 100%; height: 42px; padding: 0 12px;
+  border: 1px solid #e6e6ea; border-radius: 10px;
+  font-size: 16px; background: #fafafa;
+}
+.fgnhq-search__input:focus{ background:#fff; border-color:#cfcfe6; }
+.fgnhq-search__btn{
+  height: 42px; padding: 0 14px; border-radius: 10px;
+  border: 1px solid #e6e6ea; background: #fff; cursor: pointer;
+}
+
+/* User */
+.fgnhq-header__right{ position: relative; display: grid; justify-content: end; }
+.fgnhq-login-link{ text-decoration: none; font-weight: 600; align-self: center; }
+
+.fgnhq-user-btn{
+  width: 36px; height: 36px; border-radius: 50%;
+  border: none; cursor: pointer; display: inline-grid; place-items: center;
+  background: conic-gradient(from 0deg, #8ec5fc, #e0c3fc, #8ec5fc);
+  animation: fgnhqHue 8s linear infinite;
+}
+@keyframes fgnhqHue { to { filter: hue-rotate(360deg); } }
+.fgnhq-user-avatar{ width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+.fgnhq-user-initial{ color: #fff; font-weight: 700; font-family: system-ui, sans-serif; }
+
+/* Modal utente */
+.fgnhq-user-menu{
+  position: absolute; margin-top: 8px; right: 0;
+  background: #fff; box-shadow: 0 10px 30px rgba(0,0,0,.08);
+  border: 1px solid #eee; border-radius: 12px; width: 320px;
+}
+.fgnhq-user-menu__inner{ padding: 16px; text-align: center; }
+.fgnhq-user-email{ font-size: 12px; color: #666; margin-bottom: 8px; }
+.fgnhq-user-photo{ margin: 10px 0; }
+.fgnhq-btn-small{ border: 1px dashed #ccc; background:#fafafa; border-radius:10px; padding:6px 10px; cursor:pointer; }
+.fgnhq-user-photo__img{ width: 88px; height: 88px; border-radius: 50%; object-fit: cover; }
+.fgnhq-user-photo__placeholder{ display:inline-block; padding:20px; color:#777; }
+.fgnhq-user-greet{ font-size: 16px; font-weight: 600; margin: 10px 0; }
+.fgnhq-user-links a{ display:block; padding:6px 0; text-decoration:none; color:#222; }
+.fgnhq-user-links a:hover{ text-decoration: underline; }
+.fgnhq-user-footer{ font-size: 12px; color: #666; margin-top: 10px; }
+.fgnhq-user-footer .sep{ margin: 0 6px; color: #bbb; }
+
+/* Accessibilità */
+.screen-reader-text{ position:absolute !important; height:1px; width:1px; overflow:hidden; clip:rect(1px,1px,1px,1px); white-space:nowrap; }
+
+/* Responsive */
+@media (max-width: 768px){
+  .fgnhq-header__inner{ grid-template-columns: auto 1fr auto; gap: 8px; }
+  .fgnhq-logo-canvas{ height: 36px; }
+  .fgnhq-search{ width: 100%; }
+}
